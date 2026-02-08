@@ -1,0 +1,185 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.calculator {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 280px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease-in-out;
+
+}
+
+#display {
+  width: 100%;
+  height: 50px;
+  font-size: 1.4rem;
+  text-align: right;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: none;
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 15px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #e5e7eb;
+}
+
+button:hover {
+  background: #d1d5db;
+}
+
+.equal {
+  background: #8b5cf6;
+  color: white;
+}
+
+.equal:hover {
+  background: #7c3aed;
+}
+
+.zero {
+  grid-column: span 2;
+}
+/* Decorative background */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  animation: float 12s ease-in-out infinite;
+}
+
+
+.pink {
+  background: #fbcfe8;
+  top: 10%;
+  left: 10%;
+}
+
+.lavender {
+  background: #ddd6fe;
+  top: 50%;
+  left: 60%;
+}
+
+.blue {
+  background: #bfdbfe;
+  bottom: 10%;
+  right: 15%;
+}
+/* Theme toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ffffff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark mode */
+body.dark {
+  background: #0f172a;
+}
+
+body.dark .calculator {
+  background: #1e293b;
+  color: white;
+}
+
+body.dark #display {
+  background: #334155;
+  color: white;
+}
+
+body.dark button {
+  background: #334155;
+  color: white;
+}
+
+body.dark button:hover {
+  background: #475569;
+}
+
+body.dark .equal {
+  background: #6366f1;
+}
+
+body.dark .equal:hover {
+  background: #4f46e5;
+}
+
+/* Dark background blobs */
+body.dark .pink {
+  background: #7c2d12;
+}
+
+body.dark .lavender {
+  background: #312e81;
+}
+
+body.dark .blue {
+  background: #1e3a8a;
+}
+button:active {
+  transform: scale(0.95);
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+
